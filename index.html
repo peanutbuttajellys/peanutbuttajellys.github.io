@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+            width: 100vw;
+            height: 100vh;
+            cursor: default;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let clicks = 0;
+        window.addEventListener('click', () => {
+            clicks++;
+            if (clicks === 3) {
+                clicks = 0;
+                const newWin = window.open('about:blank', ' ');
+                if (newWin) {
+                    const doc = newWin.document;
+                    doc.open();
+                    doc.write(`
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <title>‎</title>
+                            <style>
+                                * { box-sizing: border-box; }
+                                body, html {
+                                    margin: 0;
+                                    padding: 0;
+                                    width: 100%;
+                                    height: 100%;
+                                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                                    background: #0a0a0c;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    overflow: hidden;
+                                }
+                                .container {
+                                    position: relative;
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                }
+                                .glass-card {
+                                    background: rgba(255, 255, 255, 0.03);
+                                    backdrop-filter: blur(16px);
+                                    -webkit-backdrop-filter: blur(16px);
+                                    border: 1px solid rgba(255, 255, 255, 0.08);
+                                    border-radius: 16px;
+                                    padding: 2rem;
+                                    width: 90%;
+                                    max-width: 500px;
+                                    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8);
+                                    opacity: 0;
+                                    transform: scale(0.95) translateY(10px);
+                                    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                                                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+                                    z-index: 10;
+                                }
+                                .glass-card.visible {
+                                    opacity: 1;
+                                    transform: scale(1) translateY(0);
+                                }
+                                .glass-card.hidden {
+                                    opacity: 0;
+                                    transform: scale(0.95) translateY(-10px);
+                                    pointer-events: none;
+                                }
+                                input {
+                                    width: 100%;
+                                    padding: 12px 16px;
+                                    background: rgba(255, 255, 255, 0.05);
+                                    border: 1px solid rgba(255, 255, 255, 0.1);
+                                    border-radius: 8px;
+                                    color: #ffffff;
+                                    font-size: 1rem;
+                                    outline: none;
+                                    transition: border-color 0.3s, background 0.3s;
+                                }
+                                input:focus {
+                                    border-color: rgba(255, 255, 255, 0.3);
+                                    background: rgba(255, 255, 255, 0.08);
+                                }
+                                input::placeholder {
+                                    color: rgba(255, 255, 255, 0.3);
+                                }
+                                iframe {
+                                    position: absolute;
+                                    top: 0;
+                                    left: 0;
+                                    width: 100%;
+                                    height: 100%;
+                                    border: none;
+                                    opacity: 0;
+                                    transition: opacity 0.8s ease;
+                                    pointer-events: none;
+                                }
+                                iframe.visible {
+                                    opacity: 1;
+                                    pointer-events: auto;
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <div class="container">
+                                <div class="glass-card" id="card">
+                                    <input type="url" id="urlInput" placeholder="Paste URL here..." autocomplete="off">
+                                </div>
+                                <iframe id="frame"></iframe>
+                            </div>
+                            <script>
+                                setTimeout(() => {
+                                    document.getElementById('card').classList.add('visible');
+                                }, 100);
+
+                                const input = document.getElementById('urlInput');
+                                const card = document.getElementById('card');
+                                const frame = document.getElementById('frame');
+
+                                input.addEventListener('paste', (e) => {
+                                    setTimeout(() => {
+                                        let url = input.value.trim();
+                                        if (url) {
+                                            if (!/^https?:\\/\\//i.test(url)) {
+                                                url = 'https://' + url;
+                                            }
+                                            card.classList.add('hidden');
+                                            frame.src = url;
+                                            frame.classList.add('visible');
+                                        }
+                                    }, 10);
+                                });
+
+                                input.addEventListener('keydown', (e) => {
+                                    if (e.key === 'Enter') {
+                                        let url = input.value.trim();
+                                        if (url) {
+                                            if (!/^https?:\\/\\//i.test(url)) {
+                                                url = 'https://' + url;
+                                            }
+                                            card.classList.add('hidden');
+                                            frame.src = url;
+                                            frame.classList.add('visible');
+                                        }
+                                    }
+                                });
+                            <\/script>
+                        </body>
+                        </html>
+                    `);
+                    doc.close();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
